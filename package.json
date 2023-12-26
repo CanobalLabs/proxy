@@ -1,0 +1,20 @@
+{
+  "name": "Prodigy X Proxy",
+  "version": "1.0.0",
+  "description": "",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "keywords": [],
+  "author": "UntrustableRus",
+  "license": "ISC",
+  "dependencies": {
+    "axios": "^0.27.2",
+    "mockttp": "^3.2.1"
+  },
+  "devDependencies": {
+    "nodemon": "^2.0.19"
+  }
+}
