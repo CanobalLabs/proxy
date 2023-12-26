@@ -1,8 +1,8 @@
 // You can use this code as long as you aren't ProdigyPNP. (if you are ProdigyPNP, )
 const mockServer = require('mockttp').getLocal({
     https: {
-        keyPath: './certificates/ProdigyX.key',
-        certPath: './certificates/ProdigyX.pem'
+        keyPath: './certificates/key.pem',
+        certPath: './certificates/cert.pem'
     }
 });
 
