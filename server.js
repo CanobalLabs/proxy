@@ -1,12 +1,11 @@
 // You can use this code as long as you aren't ProdigyPNP. (if you are ProdigyPNP, )
 const mockServer = require('mockttp').getLocal({
     https: {
-        keyPath: './certificates/key.pem',
+        keyPath: './certificates/key.key',
         certPath: './certificates/cert.pem'
     }
 });
 
-String.prototype.insertBeforeLastOccurrence = require('./helpers/insertBeforeLastOccurrence');
 
 mockServer.start().then(() => {
     console.log("Proxy available at " + mockServer.url);
@@ -17,9 +16,7 @@ mockServer.start().then(() => {
     require("./controllers/allowRequests")(mockServer);
     require("./controllers/allowWebsockets")(mockServer);
     
-    require("./controllers/removeCSP")(mockServer);
-    require("./controllers/blockDefault")(mockServer);
     require("./controllers/injectInjector")(mockServer);
 }).catch(err => {
-    
+    console.log(err)
 })
