@@ -1,0 +1,98 @@
+[
+  {
+    "question": "Which of these games is designed to be played by just one person?",
+    "answers": [
+      { "id": 1, "text": "Solitaire", "correct": true },
+      { "id": 2, "text": "Charades", "correct": false },
+      { "id": 3, "text": "Tug of War", "correct": false }
+    ]
+  },
+  {
+    "question": "“The Blind Side” is a film primarily about what sport?",
+    "answers": [
+      { "id": 1, "text": "Solitaire", "correct": false },
+      { "id": 2, "text": "Chess", "correct": false },
+      { "id": 3, "text": "Football", "correct": true }
+    ]
+  },
+  {
+    "question": "What is the official language of Brazil?",
+    "answers": [
+      { "id": 1, "text": "French", "correct": false },
+      { "id": 2, "text": "Portuguese", "correct": true },
+      { "id": 3, "text": "Spanish", "correct": false }
+    ]
+  },
+  {
+    "question": "In NFL football, what position touches the ball first on every play from scrimmage?",
+    "answers": [
+      { "id": 1, "text": "Quarterback", "correct": false },
+      { "id": 2, "text": "Receiver", "correct": false },
+      { "id": 3, "text": "Center", "correct": true }
+    ]
+  },
+  {
+    "question": "Which of these is NOT a real database?",
+    "answers": [
+      { "id": 1, "text": "Redis", "correct": false },
+      { "id": 2, "text": "MongoDB", "correct": false },
+      { "id": 3, "text": "SaturnDB", "correct": true }
+    ]
+  },
+  {
+    "question": "Which of these is HQ's internal API url?",
+    "answers": [
+      { "id": 1, "text": "api-quiz.hype.space", "correct": true },
+      { "id": 2, "text": "api.hqtrivia.com", "correct": false },
+      { "id": 3, "text": "internal-app.intermedialabs.com", "correct": false }
+    ]
+  },
+  {
+    "question": "The key used for seasons to show up in shows/schedule is called __?",
+    "answers": [
+      { "id": 1, "text": "tentpoles", "correct": true },
+      { "id": 2, "text": "season", "correct": false },
+      { "id": 3, "text": "event", "correct": false }
+    ]
+  },
+  {
+    "question": "What does HQ stand for?",
+    "answers": [
+      { "id": 1, "text": "Headquarters", "correct": false },
+      { "id": 2, "text": "It doesn't stand for anything", "correct": false },
+      { "id": 3, "text": "Hype Quiz", "correct": true }
+    ]
+  },
+  {
+    "question": "What yearly quarter did ChatGPT launch?",
+    "answers": [
+      { "id": 1, "text": "Q1", "correct": false },
+      { "id": 2, "text": "Q4", "correct": true },
+      { "id": 3, "text": "Q2", "correct": false }
+    ]
+  },
+  {
+    "question": "Which of these movies is rumored to be in talks for a sequel?",
+    "answers": [
+      { "id": 1, "text": "Aladdin", "correct": false },
+      { "id": 2, "text": "Home Alone", "correct": false },
+      { "id": 3, "text": "Cars", "correct": true }
+    ]
+  },
+  {
+    "question": "Which of these Netflix original series can be watched in any order?",
+    "answers": [
+      { "id": 1, "text": "Kaleidoscope", "correct": true },
+      { "id": 2, "text": "Ginny & Georgia", "correct": false },
+      { "id": 3, "text": "The Diplomat", "correct": false }
+    ]
+  },
+  {
+    "question": "Which of these websites did NOT rebrand this year?",
+    "answers": [
+      { "id": 1, "text": "HBO Max", "correct": false },
+      { "id": 2, "text": "Twitter", "correct": false },
+      { "id": 3, "text": "Uber", "correct": true }
+    ]
+  }
+]
