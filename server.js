@@ -7,7 +7,7 @@ const mockServer = require('mockttp').getLocal({
 });
 
 
-mockServer.start().then(() => {
+mockServer.start(process.env.PORT || 80).then(() => {
   console.log("Proxy available at " + mockServer.url);
   mockServer.forAnyRequest().always().thenCallback((req) => {
       console.log(req.url);
