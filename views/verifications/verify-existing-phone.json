@@ -1,0 +1,7 @@
+{
+  "verificationId": "0",
+  "phone": "[code is 1234]",
+  "retrySeconds": 100000000,
+  "expires": "",
+  "callsEnabled": false
+}

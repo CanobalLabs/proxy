@@ -1,0 +1,11 @@
+{
+  "verification": {
+    "provider": "p1"
+  },
+  "showReferrals": false,
+  "telemetry": {
+    "enabled": true,
+    "batchSize": 1,
+    "host": "https://play.question.house"
+  }
+}

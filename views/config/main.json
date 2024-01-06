@@ -42,7 +42,7 @@
       "hlsEnabled": false
     }
   },
-  "bandwidthCheck": "https://hq.canobal.com/logo.png",
+  "bandwidthCheck": "https://play.question.house/logo.png",
   "watchdogEnabled": false,
   "elPromptMs": 5000,
   "friends": {
@@ -122,7 +122,7 @@
   "telemetry": {
     "enabled": true,
     "batchSize": 1,
-    "host": "https://hq.canobal.com"
+    "host": "https://play.question.house"
   },
   "popularChoice": false,
   "proGame": {
