@@ -1,0 +1,136 @@
+{
+  "minVersion": {
+    "ios": "1.5.12",
+    "android": "1.41.0"
+  },
+  "recommendedVersion": {
+    "ios": "1.5.3",
+    "android": "1.41.0"
+  },
+  "wave": {
+    "outOfGameEnabled": false
+  },
+  "payouts": {
+    "active": false,
+    "mode": "live",
+    "threshold": "$5"
+  },
+  "batchSize": 50,
+  "easterEggs": {
+    "makeItRain": {
+      "enabled": false,
+      "interval": 2592000
+    }
+  },
+  "streamConfiguration": {
+    "allowsReconnect": true,
+    "allowsMultipleStreams": false,
+    "downStepFloor": 1,
+    "upStepCeil": 25,
+    "isDownStepEnabled": true,
+    "isUpStepEnabled": true,
+    "downStepSampleSize": 10,
+    "upStepSampleSize": 60,
+    "hlsEnabled": false,
+    "android": {
+      "maxStepUps": 5,
+      "maxDeviation": 80,
+      "optimalMillisecondsFromLiveEdge": 1000,
+      "minimumMillisecondsBufferToStart": 1000
+    },
+    "ios": {
+      "hlsEnabled": false
+    }
+  },
+  "bandwidthCheck": "https://hq.canobal.com/logo.png",
+  "watchdogEnabled": false,
+  "elPromptMs": 5000,
+  "friends": {
+    "answerSharingEnabled": false,
+    "statusSharingEnabled": false,
+    "resultSharingEnabled": false,
+    "incomingRequestPollIntervalMs": 60000,
+    "maxFriendAnswersPerQuestion": 5,
+    "maxFriendsAnswersPerChoice": 1000,
+    "maxAnswerSharingQuestions": 1000,
+    "minIOsVersion": "iOS/1.2.9 b1",
+    "minIOsDevVersion": "iOS-Dev/1.0.0 b1",
+    "minIOsBetaVersion": "iOS-Beta/1.0.0 b1",
+    "minAndroidVersion": "Android/1.6.1",
+    "nearbyEnabled": false
+  },
+  "dynamicPotClient": true,
+  "mpt": 4,
+  "achievements": {
+    "lobbyEnabled": false
+  },
+  "blueMercuryEnabled": false,
+  "multipeerEnabled": false,
+  "inGameBlueMercury": false,
+  "newUserSportsOptIn": false,
+  "settings": true,
+  "productPlacements": null,
+  "inGameIapToolTip": {
+    "durationMs": 10000,
+    "times": 1000
+  },
+  "buyBackInOverlay": {
+    "noAnswerDurationMs": 10000,
+    "wrongAnswerDurationMs": 10000
+  },
+  "iapFlags": {
+    "prerollTooltip": true,
+    "ingameBuyBack": false,
+    "ingameBuyBackWords": false,
+    "ingameNextGame": false
+  },
+  "oneSignalEnabled": true,
+  "ddStatsEnabled": false,
+  "erase1Enabled": true,
+  "maxErase1s": 8,
+  "erase1Cost": 2,
+  "newLobby": true,
+  "multimedia": {
+    "enabled": true,
+    "sfxVolumes": {
+      "image": 1,
+      "video": 0.25,
+      "audio": 0
+    },
+    "duckSecs": 4
+  },
+  "hqUniversityAction": "",
+  "betaUnlockEnabled": true,
+  "newPushFlow": true,
+  "showReferrals": false,
+  "cashReferrals": false,
+  "captchaUrl": "https://www.hqtrivia.com/verify",
+  "superWheelEnabled": true,
+  "changeAnswer": true,
+  "keepPlaying": false,
+  "redEnigma": false,
+  "nonce": null,
+  "storeEnabled": false,
+  "storeIAPEnabled": false,
+  "tags": {
+    "cdnCanary": "false"
+  },
+  "sampleRate": 1,
+  "webStoreUrl": "https://store.prod.hype.space/products",
+  "offairTriviaApplovinNetworkEnabled": false,
+  "offairTriviaTelemetryLogsEnabled": false,
+  "telemetry": {
+    "enabled": true,
+    "batchSize": 1,
+    "host": "https://hq.canobal.com"
+  },
+  "popularChoice": false,
+  "proGame": {
+    "enabled": false,
+    "areas": {
+      "us": {
+        "blacklistedRegions": ["az", "ia", "la", "md"]
+      }
+    }
+  }
+}
