@@ -1,15 +1,15 @@
 [
   {
-    "title": "HQ Trivia",
-    "opt": "hq-general",
+    "title": "HQTV Trivia",
+    "opt": "hqtv-general",
     "in": "Subscribe",
     "out": "Subscribed",
     "onboardingDescription": "Play trivia to win cash",
     "opted": true
   },
   {
-    "title": "HQ Words",
-    "opt": "hq-words",
+    "title": "HQTV Words",
+    "opt": "hqtv-words",
     "in": "Subscribe",
     "out": "Subscribed",
     "onboardingDescription": "Answer word puzzles to win cash",

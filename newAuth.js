@@ -20,7 +20,7 @@ module.exports = function newAuth(username) {
         admin: true,
         tester: false,
         guest: false,
-        avatarUrl: 'https://hq.canobal.com/user.png',
+        avatarUrl: 'https://cdn.canobal.com/hqtv/da/gold.png',
         loginToken: '',
         accessToken: token,
         authToken: token,

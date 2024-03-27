@@ -50,7 +50,7 @@ mockServer
 
         if (req.url.startsWith("https://api-quiz.hype.space/users")) {
           return {
-            json: newAuth((await req.body.getJson()).username?.trim() || "HQtie"),
+            json: newAuth((await req.body.getJson()).username?.trim() || "HQTV Guest"),
           };
         }
 
