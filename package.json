@@ -11,9 +11,9 @@
   "author": "UntrustableRus",
   "license": "ISC",
   "dependencies": {
-    "axios": "^0.28.0",
+    "axios": "^0.28.1",
     "jsonwebtoken": "^9.0.2",
-    "mockttp": "^3.2.1"
+    "mockttp": "^3.15.5"
   },
   "devDependencies": {
     "nodemon": "^3.1.7"

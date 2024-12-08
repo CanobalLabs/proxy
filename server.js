@@ -5,7 +5,7 @@ const mockServer = require("mockttp").getLocal({
     certPath: "./certificates/cert.pem",
   },
 });
-const newAuth = require("./newAuth.js");
+const axios = require('axios').default;
 
 mockServer
   .start(80)
@@ -17,87 +17,30 @@ mockServer
       .thenCallback(async (req) => {
         console.log(req.url);
 
-        if (req.url == "https://api-quiz.hype.space/config/public") {
-          return {
-            json: require("./views/config/public.json"),
-          };
-        }
-
-        if (req.url.startsWith("https://api-quiz.hype.space/verifications/verify-existing-phone")) {
-          return {
-            json: require("./views/verifications/verify-existing-phone.json"),
-          };
-        }
-
-        if (req.url.startsWith("https://api-quiz.hype.space/verifications/")) {
-          return {
-            json: { auth: null },
-          };
-        }
-
-        if (req.url.startsWith("https://api-quiz.hype.space/users/provider-auth")) {
-          const randomNum = Math.floor(Math.random() * 10000)
-          return {
-            json: newAuth("HQtie" + randomNum),
-          };
-        }
-
-        if (req.url.startsWith("https://api-quiz.hype.space/usernames/available")) {
-          return {
-            json: {},
-          };
-        }
-
-        if (req.url.startsWith("https://api-quiz.hype.space/users")) {
-          return {
-            json: newAuth((await req.body.getJson()).username?.trim() || "HQTV Guest"),
-          };
-        }
-
-        if (req.url.startsWith("https://api-quiz.hype.space/config")) {
-          return {
-            json: require("./views/config/main.json"),
-          };
-        } else if (req.url.startsWith("https://api-quiz.hype.space/terms-agreement")) {
-          return {
-            json: {},
-          };
-        }
-
-        if (req.url.startsWith("https://api-quiz.hype.space/shows/schedule")) {
-          console.log(req.headers["x-hq-client"]);
-          if (req.headers["x-hq-client"].includes("iOS")) {
-            return {
-              json: {
-                shows: [],
-                announcements: [
-                  {
-                    active: true,
-                    type: "referral",
-                    vertical: "general",
-                    gameType: "trivia",
-                    bgImageUrl: "https://play.question.house/Part2_iOS.png",
-                    bgVideoUrl: "https://play.question.house/Part2_iOS.png",
-                    width: 558,
-                    height: 365,
-                  },
-                ],
-              },
-            };
+        const url = new URL(req.url);
+        if (url.hostname == 'api-quiz.hype.space') {
+          try {
+              const response = await axios({
+                  method: req.method,
+                  url: `https://play.question.house${req.path}`,
+                  headers: { ...req.headers, host: 'play.question.house' }, // Forward headers
+                  data: await req.body.getJson() // Forward request body
+              });
+              return {
+                  statusCode: response.status,
+                  headers: response.headers,
+                  json: response.data // Send back the response body
+              };
+          } catch (error) {
+              console.error('Error forwarding request:', error.message);
+              return {
+                  statusCode: error.response ? error.response.status : 500,
+                  body: error.message,
+              };
           }
-        }
-
-        if (req.url.startsWith("https://api-quiz.hype.space/opt-in")) {
-          return {
-            json: {
-              opts: require("./views/opts.json")
-            },
-          };
         }
         return {};
       });
-
-    mockServer.forAnyRequest().always().thenPassThrough();
   })
   .catch((err) => {
     console.log(err);
