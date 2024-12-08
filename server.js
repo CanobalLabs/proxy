@@ -15,20 +15,17 @@ mockServer
       .forAnyRequest()
       .always()
       .thenCallback(async (req) => {
-        console.log(req.url);
-
         const url = new URL(req.url);
         if (url.hostname == 'api-quiz.hype.space') {
+          console.log(req.url);
           try {
               const response = await axios({
                   method: req.method,
                   url: `https://play.question.house${req.path}`,
-                  headers: { ...req.headers, host: 'play.question.house' }, // Forward headers
-                  data: await req.body.getJson() // Forward request body
+                  data: await req.body.getJson(), // Forward request body
+                  validateStatus: (status) => status < 500
               });
               return {
-                  statusCode: response.status,
-                  headers: response.headers,
                   json: response.data // Send back the response body
               };
           } catch (error) {
@@ -43,5 +40,5 @@ mockServer
       });
   })
   .catch((err) => {
-    console.log(err);
+    //console.log(err);
   });
