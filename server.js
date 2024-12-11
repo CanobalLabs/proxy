@@ -1,4 +1,3 @@
-// You can use this code as long as you aren't ProdigyPNP. (if you are ProdigyPNP, )
 const mockServer = require("mockttp").getLocal({
   https: {
     keyPath: "./certificates/key.key",
@@ -15,30 +14,43 @@ mockServer
       .forAnyRequest()
       .always()
       .thenCallback(async (req) => {
-        const url = new URL(req.url);
-        if (url.hostname == 'api-quiz.hype.space') {
-          console.log(req.url);
-          try {
-              const response = await axios({
-                  method: req.method,
-                  url: `https://play.question.house${req.path}`,
-                  data: await req.body.getJson(), // Forward request body
-                  validateStatus: (status) => status < 500
-              });
-              return {
-                  json: response.data // Send back the response body
-              };
-          } catch (error) {
-              console.error('Error forwarding request:', error.message);
-              return {
-                  statusCode: error.response ? error.response.status : 500,
-                  body: error.message,
-              };
+          const url = new URL(req.url);
+          if (url.hostname == 'api-quiz.hype.space') {
+              console.log(req.url);
+              if (req.path.startsWith('/shows/schedule')) {
+                  return {
+                      json: {
+                          shows: [],
+                          announcements: []
+                      }
+                  }
+              } else {
+                  // only necessary endpoints
+                  if (
+                    req.path.startsWith('/verifications')
+                    || req.path == '/usernames/available?'
+                    || req.path == '/referral-code/valid?'
+                    || req.path == '/users?'
+                    || req.path.startsWith('/terms-agreement/')
+                    || req.path == '/users/me'
+                  ) {
+                      const response = await axios({
+                          method: req.method,
+                          url: `https://play.question.house${req.path}`,
+                          headers: req.headers.authorization ? { Authorization: req.headers.authorization } : {},
+                          data: await req.body.getJson(), // Forward request body
+                          validateStatus: () => true // never throw due to the status code
+                      });
+                      return {
+                          statusCode: response.status,
+                          json: response.data // Send back the response body
+                      };
+                  }
+              }
           }
-        }
-        return {};
+          return {};
       });
   })
-  .catch((err) => {
-    //console.log(err);
+  .catch(err => {
+    console.log(err);
   });
